@@ -102,13 +102,13 @@ $('ia').innerHTML=I.map(([k,t,d,a])=>{IMG[k]=a;return card(k,t,d)}).join('');
 /* cada video se reproduce solo mientras esta a la vista */
 const ojo=matchMedia('(prefers-reduced-motion:reduce)').matches||!self.IntersectionObserver?null:new IntersectionObserver(L=>{for(const e of L){const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}},{threshold:.6});
 const art=k=>document.querySelector(`[data-k="${k}"]`),say=(k,t)=>art(k).querySelector('.ed span').textContent=t;
-const paint=k=>{const A=art(k),m=A.querySelector('.m'),id=rows[k]?.asset,src=/^[\w.-]+$/.test(id||'')?'/_blob/'+id:LOCAL[k]?.length?'video/'+LOCAL[k][0][0]+'.mp4':'';
+const paint=k=>{const A=art(k),m=A.querySelector('.m'),id=rows[k]?.asset,src=/^[\w.-]+$/.test(id||'')?'/_blob/'+id:LOCAL[k]?.length?''+LOCAL[k][0][0]+'.mp4':'';
  A.querySelector('.ed').hidden=!assets;A.querySelector('.del').hidden=!id;A.querySelector('.up b').textContent=id?'Cambiar video':'Subir video';
  const now=src||(IMG[k]?'img':assets?'vacio':'');if(m.dataset.s===now)return;m.dataset.s=now;m.replaceChildren();
  if(src){const v=document.createElement('video');Object.assign(v,{src,controls:true,muted:true,loop:true,playsInline:true,preload:LOCAL[k]&&!id?'none':'metadata'});v.setAttribute('aria-label','Demostración: '+T[k]);
-  if(LOCAL[k]&&!id)v.poster=`img/${LOCAL[k][0][0]}.jpg`;v.onerror=()=>say(k,'Tu navegador no puede reproducir este video. Expórtalo como MP4 (H.264).');m.append(v);ojo?.observe(v);
-  if(!id&&LOCAL[k]?.length>1){const g=document.createElement('div');g.className='tomas';LOCAL[k].forEach(([f,n],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{for(const x of g.children)x.setAttribute('aria-pressed',x===b);v.poster=`img/${f}.jpg`;v.src=`video/${f}.mp4`;v.play().catch(()=>{})};g.append(b)});m.append(g)}}
- else if(IMG[k]){const i=new Image;i.src=`img/${k}.jpg`;i.alt=IMG[k];m.append(i)}
+  if(LOCAL[k]&&!id)v.poster=`${LOCAL[k][0][0]}.jpg`;v.onerror=()=>say(k,'Tu navegador no puede reproducir este video. Expórtalo como MP4 (H.264).');m.append(v);ojo?.observe(v);
+  if(!id&&LOCAL[k]?.length>1){const g=document.createElement('div');g.className='tomas';LOCAL[k].forEach(([f,n],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{for(const x of g.children)x.setAttribute('aria-pressed',x===b);v.poster=`${f}.jpg`;v.src=`${f}.mp4`;v.play().catch(()=>{})};g.append(b)});m.append(g)}}
+ else if(IMG[k]){const i=new Image;i.src=`${k}.jpg`;i.alt=IMG[k];m.append(i)}
  else if(assets){const e=document.createElement('div');e.className='vacio';e.textContent='Aquí irá el video';m.append(e)}};
 const all=()=>Object.keys(T).forEach(paint);all();
 
